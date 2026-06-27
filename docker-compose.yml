@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  cliproxyapi:
+    image: ghcr.io/router-for-me/cliproxyapi:latest
+    container_name: cliproxyapi
+    ports:
+      - "8787:8787"
+      - "8788:8788"  # Web UI
+    volumes:
+      - ./config:/app/config
+      - ./auth:/app/auth
+      - ./storage:/app/storage
+    environment:
+      - CONFIG_PATH=/app/config/config.json
+      - LOG_LEVEL=info
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8787/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

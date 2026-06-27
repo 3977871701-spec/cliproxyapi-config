@@ -1,0 +1,85 @@
+{
+  "port": 8787,
+  "authDir": "/app/auth",
+  
+  "providers": {
+    "claude-code": {
+      "type": "claude-code",
+      "accounts": [
+        {
+          "name": "claude-account-1",
+          "authFile": "claude1.json"
+        },
+        {
+          "name": "claude-account-2", 
+          "authFile": "claude2.json"
+        },
+        {
+          "name": "claude-account-3",
+          "authFile": "claude3.json"
+        }
+      ],
+      "scheduler": "round-robin"
+    },
+    
+    "antigravity": {
+      "type": "antigravity",
+      "accounts": [
+        {
+          "name": "ag-account-1",
+          "authFile": "ag1.json"
+        },
+        {
+          "name": "ag-account-2",
+          "authFile": "ag2.json"
+        }
+      ],
+      "scheduler": "round-robin"
+    },
+    
+    "codex": {
+      "type": "codex",
+      "accounts": [
+        {
+          "name": "codex-account-1",
+          "authFile": "codex1.json"
+        },
+        {
+          "name": "codex-account-2",
+          "authFile": "codex2.json"
+        }
+      ],
+      "scheduler": "round-robin"
+    }
+  },
+  
+  "models": {
+    "claude-opus-4-8": {
+      "provider": "claude-code",
+      "model": "claude-opus-4-8"
+    },
+    "claude-sonnet-4-6": {
+      "provider": "claude-code", 
+      "model": "claude-sonnet-4-6"
+    },
+    "gpt-5": {
+      "provider": "codex",
+      "model": "gpt-5"
+    },
+    "gemini-3-pro-preview": {
+      "provider": "antigravity",
+      "model": "gemini-3-pro-preview"
+    }
+  },
+  
+  "rateLimiting": {
+    "perAccount": {
+      "requests": 50,
+      "window": "1m"
+    },
+    "global": {
+      "requests": 200,
+      "window": "1m"
+    }
+  }
+}
